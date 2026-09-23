@@ -1,13 +1,13 @@
 <!DOCTYPE html>
-<html lang="th">
+<html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>นางฟ้า · แกลเลอรี่ครีเอเตอร์ X</title>
-  <meta name="description" content="แกลเลอรี่คัดสรรครีเอเตอร์คุณภาพบน X (Twitter) สำหรับคนไทย · สำรวจแบบเรียลไทม์และแนะนำอัจฉริยะ" />
+  <title>女菩萨 · X 博主精选画廊</title>
+  <meta name="description" content="高品质 X (Twitter) 创作者画廊 · 去重备份 · 实时探索与智能推荐" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧚</text></svg>" />
 </head>
@@ -17,14 +17,14 @@
     <div class="header-inner">
       <a href="./" class="logo">
         <span class="logo-icon">🧚</span>
-        <span class="logo-text">นางฟ้า</span>
+        <span class="logo-text">女菩萨</span>
       </a>
 
       <div class="search-box">
         <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
         </svg>
-        <input type="text" id="searchInput" placeholder="ค้นหาครีเอเตอร์ (@handle), ชื่อเล่น หรือ Bio..." />
+        <input type="text" id="searchInput" placeholder="搜索博主 ID (@handle)、昵称或简介 Bio..." />
         <kbd>/</kbd>
       </div>
 
@@ -33,7 +33,7 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
             <path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/>
           </svg>
-          สุ่มสำรวจ
+          随机探索
         </button>
         <a href="admin/" class="btn btn-ghost" title="Admin">🔐</a>
         <button class="btn btn-ghost" id="btnTheme" title="สลับธีม">
@@ -48,57 +48,57 @@
   <!-- Hero Section -->
   <section class="hero">
     <div class="hero-content">
-      <div class="hero-badge">⭐ CURATED DISCOVERY VAULT</div>
-      <h1>แกลเลอรี่ครีเอเตอร์ X</h1>
-      <p class="hero-desc">ครีเอเตอร์คุณภาพบน X (Twitter) · คัดสรร · สำรวจแบบเรียลไทม์และแนะนำอัจฉริยะ</p>
+      <div class="hero-badge">⭐ 精选发现库</div>
+      <h1>X 博主精选画廊</h1>
+      <p class="hero-desc">高品质 X (Twitter) 创作者画廊 · 去重备份 · 实时探索与智能推荐</p>
       <div class="hero-curator">
-        จัดทำโดย · <a href="#" target="_blank">ทีมไทย</a>
+        策展人 · <a href="#" target="_blank">女菩萨</a>
       </div>
 
       <div class="stats-bar">
         <div class="stat">
           <div class="stat-value" id="statTotal">0</div>
-          <div class="stat-label">จำนวนทั้งหมด</div>
+          <div class="stat-label">归档总数</div>
         </div>
         <div class="stat">
           <div class="stat-value" id="statVerified">0%</div>
-          <div class="stat-label">ยืนยันตัวตน</div>
+          <div class="stat-label">蓝标认证</div>
         </div>
         <div class="stat">
           <div class="stat-value" id="statTopFollowers">0</div>
-          <div class="stat-label">ผู้ติดตามสูงสุด</div>
+          <div class="stat-label">最高粉丝</div>
         </div>
       </div>
     </div>
 
     <!-- Spotlight Card -->
     <div class="spotlight" id="spotlight">
-      <div class="spotlight-badge">⭐ Spotlight วันนี้</div>
+      <div class="spotlight-badge">⭐ 今日精选 Spotlight</div>
       <div class="spotlight-body" id="spotlightBody">
         <!-- filled by JS -->
       </div>
-      <button class="btn btn-sm" id="btnNextSpotlight">🔄 เปลี่ยนแนะนำ</button>
+      <button class="btn btn-sm" id="btnNextSpotlight">🔄 换一位推荐</button>
     </div>
   </section>
 
   <!-- Filters -->
   <section class="filters">
     <div class="filter-tabs" id="filterTabs">
-      <button class="filter-tab active" data-filter="all">ทั้งหมด <span id="countAll">0</span></button>
-      <button class="filter-tab" data-filter="hot">🔥 ความนิยม <span id="countHot">0</span></button>
-      <button class="filter-tab" data-filter="verified">✓ ยืนยันตัวตน <span id="countVerified">0</span></button>
-      <button class="filter-tab" data-filter="top">🏆 Top (100K+) <span id="countTop">0</span></button>
-      <button class="filter-tab" data-filter="known">⭐ รู้จัก (10K+) <span id="countKnown">0</span></button>
-      <button class="filter-tab" data-filter="new">🆕 ใหม่ล่าสุด <span id="countNew">0</span></button>
+      <button class="filter-tab active" data-filter="all">全部 <span id="countAll">0</span></button>
+      <button class="filter-tab" data-filter="hot">🔥 热度排行 <span id="countHot">0</span></button>
+      <button class="filter-tab" data-filter="verified">✓ 蓝标认证 <span id="countVerified">0</span></button>
+      <button class="filter-tab" data-filter="top">🏆 Top 头部 (50万+) <span id="countTop">0</span></button>
+      <button class="filter-tab" data-filter="known">⭐ 知名创作者 (10万+) <span id="countKnown">0</span></button>
+      <button class="filter-tab" data-filter="new">🆕 最新归档 <span id="countNew">0</span></button>
     </div>
 
     <div class="filter-right">
-      <span class="result-count">แสดง <strong id="showingCount">0</strong> ครีเอเตอร์</span>
+      <span class="result-count">共呈现 <strong id="showingCount">0</strong> 位博主归档</span>
       <select id="sortSelect" class="sort-select">
-        <option value="followers-desc">ผู้ติดตามสูง → ต่ำ</option>
-        <option value="followers-asc">ผู้ติดตามต่ำ → สูง</option>
-        <option value="name-asc">ชื่อ A → Z</option>
-        <option value="newest">ใหม่ล่าสุด</option>
+        <option value="followers-desc">粉丝数从高到低</option>
+        <option value="followers-asc">粉丝数从低到高</option>
+        <option value="name-asc">名称 A → Z</option>
+        <option value="newest">最新归档</option>
       </select>
     </div>
   </section>
@@ -110,15 +110,15 @@
 
   <div class="empty-state" id="emptyState" hidden>
     <div class="empty-icon">🔍</div>
-    <h3>ไม่พบครีเอเตอร์ที่ตรงเงื่อนไข</h3>
-    <p>ลองล้างตัวกรองหรือเปลี่ยนคำค้นหา</p>
-    <button class="btn btn-primary" id="btnResetFilter">รีเซ็ตตัวกรอง</button>
+    <h3>未找到匹配的博主</h3>
+    <p>试试重置筛选或更换关键词</p>
+    <button class="btn btn-primary" id="btnResetFilter">重置筛选条件</button>
   </div>
 
   <!-- Footer -->
   <footer class="footer">
-    <p>© 2026 นางฟ้า · แกลเลอรี่ครีเอเตอร์ X สำหรับคนไทย</p>
-    <p class="footer-note">ข้อมูลครีเอเตอร์ถูกคัดสรรด้วยมือ · ไม่มีการเก็บข้อมูลผู้ใช้</p>
+    <p>© 2026 女菩萨 · X 博主精选画廊</p>
+    <p class="footer-note">数据手工筛选 · 不收集用户数据</p>
   </footer>
 
   <!-- Modal for random / detail -->

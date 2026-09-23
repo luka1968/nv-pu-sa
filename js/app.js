@@ -124,9 +124,9 @@ function updateStats() {
   $("#countAll").textContent = total;
   $("#countHot").textContent = creators.filter((c) => c.followers >= 50000).length;
   $("#countVerified").textContent = verified;
-  $("#countTop").textContent = creators.filter((c) => c.followers >= 100000).length;
+  $("#countTop").textContent = creators.filter((c) => c.followers >= 500000).length;
   $("#countKnown").textContent = creators.filter(
-    (c) => c.followers >= 10000 && c.followers < 100000
+    (c) => c.followers >= 100000 && c.followers < 500000
   ).length;
   $("#countNew").textContent = creators.filter((c) => {
     if (!c.addedAt) return false;
@@ -147,10 +147,10 @@ function applyFilters() {
       list = list.filter((c) => c.verified);
       break;
     case "top":
-      list = list.filter((c) => c.followers >= 100000);
+      list = list.filter((c) => c.followers >= 500000);
       break;
     case "known":
-      list = list.filter((c) => c.followers >= 10000 && c.followers < 100000);
+      list = list.filter((c) => c.followers >= 100000 && c.followers < 500000);
       break;
     case "new":
       list = list.filter((c) => {
@@ -218,7 +218,7 @@ function renderGrid() {
           ${tags.includes("Top Creator") ? '<span class="card-tag">Top Creator</span>' : ""}
         </div>
         <div class="card-handle">@${escapeHtml(c.handle)}</div>
-        <div class="card-followers">👥 <strong>${formatFollowers(c.followers)}</strong> ผู้ติดตาม</div>
+        <div class="card-followers">👥 <strong>${formatFollowers(c.followers)}</strong> 关注者</div>
         <div class="card-bio">${escapeHtml(c.bio || "")}</div>
         <div class="card-links">
           ${links.x ? `<a class="card-link" data-track="click_x" data-id="${c.id}" href="${escapeAttr(links.x)}" target="_blank" rel="noopener">X</a>` : ""}
@@ -227,7 +227,7 @@ function renderGrid() {
           ${links.linktree ? `<a class="card-link" data-track="click_lt" data-id="${c.id}" href="${escapeAttr(links.linktree)}" target="_blank" rel="noopener">Linktree</a>` : ""}
         </div>
         <div class="card-footer">
-          <span style="font-size:0.75rem;color:var(--text-muted)">เพิ่มเมื่อ ${escapeHtml(c.addedAt || "-")}</span>
+          <span style="font-size:0.75rem;color:var(--text-muted)">归档于 ${escapeHtml(c.addedAt || "-")}</span>
           <a class="btn-visit" data-track="click_x" data-id="${c.id}" href="${escapeAttr(links.x || "#")}" target="_blank" rel="noopener">เยี่ยมชม X ↗</a>
         </div>
       </div>
@@ -257,7 +257,7 @@ function renderSpotlight() {
     <img class="spotlight-avatar" src="${escapeAttr(avatarUrl(c))}" loading="lazy" onerror="this.onerror=null;this.src=\'https://ui-avatars.com/api/?name=\'+encodeURIComponent(this.alt||\'?\')+\'&size=256&background=1a1a24&color=a78bfa\'" alt="${escapeAttr(c.name)}" />
     <div class="spotlight-info">
       <h3>${escapeHtml(c.name)} ${c.verified ? "✓" : ""} <span class="spotlight-tag">Creator</span></h3>
-      <div class="spotlight-handle">@${escapeHtml(c.handle)} · ${formatFollowers(c.followers)} ผู้ติดตาม</div>
+      <div class="spotlight-handle">@${escapeHtml(c.handle)} · ${formatFollowers(c.followers)} 关注者</div>
       <div class="spotlight-bio">${escapeHtml(c.bio || "")}</div>
     </div>
   `;
@@ -273,7 +273,7 @@ function openModal(c) {
   content.innerHTML = `
     <img class="modal-avatar" src="${escapeAttr(avatarUrl(c))}" loading="lazy" onerror="this.onerror=null;this.src=\'https://ui-avatars.com/api/?name=\'+encodeURIComponent(this.alt||\'?\')+\'&size=256&background=1a1a24&color=a78bfa\'" alt="${escapeAttr(c.name)}" />
     <div class="modal-name">${escapeHtml(c.name)} ${c.verified ? "✓" : ""}</div>
-    <div class="modal-handle">@${escapeHtml(c.handle)} · ${formatFollowers(c.followers)} ผู้ติดตาม</div>
+    <div class="modal-handle">@${escapeHtml(c.handle)} · ${formatFollowers(c.followers)} 关注者</div>
     <div class="modal-bio">${escapeHtml(c.bio || "")}</div>
     <div class="modal-actions">
       ${links.x ? `<a class="btn btn-primary" href="${escapeAttr(links.x)}" target="_blank" rel="noopener">ไปที่ X</a>` : ""}
