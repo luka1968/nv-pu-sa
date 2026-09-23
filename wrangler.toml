@@ -1,7 +1,7 @@
 # Cloudflare Pages + D1 configuration
 # Project: นางฟ้า · แกลเลอรี่ครีเอเตอร์ X
 
-name = "nv-pu-sa"
+name = "nv-pu-sa-local"
 compatibility_date = "2026-09-01"
 pages_build_output_dir = "."
 
@@ -10,8 +10,8 @@ pages_build_output_dir = "."
 #   wrangler d1 create nv-pu-sa-db
 [[d1_databases]]
 binding = "DB"
-database_name = "nv-pu-sa-db"
-database_id = "e3e0d9a4-5afc-405b-9331-9cae0153106a"
+database_name = "nv"
+database_id = "d8c6219b-014d-4a92-b96b-f34e1bdb1071"
 
 # ตัวอย่าง secrets ที่ควรตั้ง (อย่าใส่ค่าจริงในไฟล์นี้)
 # wrangler pages secret put ADMIN_PASSWORD
