@@ -5,11 +5,49 @@
 
 export async function onRequestGet(context) {
   try {
-    const { params } = context;
+    const { params, request } = context;
     let handle = String(params.handle || "").replace(/^@/, "").trim();
     handle = handle.replace(/[^a-zA-Z0-9_]/g, "");
     if (!handle) {
       return new Response("handle required", { status: 400 });
+    }
+
+    // 1) Proxy the exact pbs.twimg.com avatar when the client provides it
+    let src = "";
+    try {
+      src = new URL(request.url).searchParams.get("src") || "";
+    } catch (_) {}
+    if (src) {
+      try {
+        const u = new URL(src);
+        if (
+          u.protocol === "https:" &&
+          (u.hostname === "pbs.twimg.com" || u.hostname === "abs.twimg.com")
+        ) {
+          const imgRes = await fetch(u.toString(), {
+            headers: {
+              Accept: "image/*",
+              "User-Agent": "Mozilla/5.0 nv-pu-sa-avatar/1.0",
+            },
+          });
+          const ct = (imgRes.headers.get("content-type") || "").toLowerCase();
+          if (imgRes.ok && ct.startsWith("image/")) {
+            const buf = await imgRes.arrayBuffer();
+            if (buf.byteLength > 200) {
+              return new Response(buf, {
+                status: 200,
+                headers: {
+                  "Content-Type": ct,
+                  "Cache-Control": "public, max-age=86400",
+                  "Access-Control-Allow-Origin": "*",
+                },
+              });
+            }
+          }
+        }
+      } catch (_) {
+        // fall through to other sources
+      }
     }
 
     const sources = [

@@ -7,6 +7,9 @@
 
 ## [Unreleased]
 
+### Fixed
+- แสดง avatar จริงจาก X ผ่าน `/api/avatar/:handle?src=...` (เดิม frontend ใช้รูป placeholder แทนรูป pbs.twimg.com)
+
 ### Added
 - Ops: migrated production D1 (146 creators) and deployed Pages to https://newsb.dpdns.org
 - `data/archive.json`: static archive fallback (134 creators) for the v2 frontend, since the R2 CDN domain no longer resolves

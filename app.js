@@ -1106,8 +1106,10 @@ document.addEventListener('DOMContentLoaded', () => {
     return '';
   }
 
-  function resolveMediaUrl(url, type = 'avatar') {
-    if (!url) return '';
+  function resolveMediaUrl(url, type = 'avatar', handle = '') {
+    if (!url) {
+      return type === 'avatar' && handle ? '/api/avatar/' + encodeURIComponent(handle) : '';
+    }
     const safeUrl = sanitizeUrl(url);
     if (!safeUrl) return '';
     
@@ -1127,7 +1129,18 @@ document.addEventListener('DOMContentLoaded', () => {
       return safeUrl;
     }
 
-    // 3. 未归档的 Twitter 原链：
+    // 3. 头像统一走站内 Worker 代理（/api/avatar/:handle），避免客户端直连 pbs.twimg.com 失败
+    if (type === 'avatar' && handle) {
+      const proxy = '/api/avatar/' + encodeURIComponent(handle);
+      if (safeUrl.includes('twimg.com')) {
+        return proxy + '?src=' + encodeURIComponent(safeUrl);
+      }
+      if (safeUrl.includes('dicebear') || safeUrl.includes('ui-avatars.com')) {
+        return proxy;
+      }
+    }
+
+    // 4. 未归档的 Twitter 原链：
     // 封面坚决不打 Worker，直接返回空由调用处走本地 fallbackCovers
     if (safeUrl.includes('twimg.com')) {
       if (type === 'cover') {
@@ -1161,7 +1174,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function renderSpotlightCard(user) {
     const rawAvatar = user.avatar_url || 'https://abs.twimg.com/sticky/default_profile_images/default_profile_400x400.png';
-    const avatar = resolveMediaUrl(rawAvatar);
+    const avatar = resolveMediaUrl(rawAvatar, 'avatar', user.screen_name);
     const isTopTier = (user.followers_count >= 500000);
     const tag = isTopTier ? 'Top Creator' : 'Creator';
 
@@ -1529,7 +1542,7 @@ document.addEventListener('DOMContentLoaded', () => {
     card.style.animationDelay = `${Math.min(idx * 20, 250)}ms`;
 
     const rawAvatar = user.avatar_url || 'https://abs.twimg.com/sticky/default_profile_images/default_profile_400x400.png';
-    const avatarSrc = resolveMediaUrl(rawAvatar, 'avatar');
+    const avatarSrc = resolveMediaUrl(rawAvatar, 'avatar', user.screen_name);
     
     let rawCover = user.cover_url || '';
     let coverSrc = '';
@@ -1686,7 +1699,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function renderRouletteCardPreview(user, isFinal) {
     const rawAvatar = user.avatar_url || 'https://abs.twimg.com/sticky/default_profile_images/default_profile_400x400.png';
-    const avatarSrc = resolveMediaUrl(rawAvatar, 'avatar');
+    const avatarSrc = resolveMediaUrl(rawAvatar, 'avatar', user.screen_name);
     let rawCover = user.cover_url || '';
     let coverSrc = '';
     if (rawCover && rawCover.includes('/api/media') && rawCover.includes('key=')) {
@@ -1761,7 +1774,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // ==================== 10. Inspector Detail Drawer (Polaroid Time Capsule & Mutation Timeline) ====================
   function openInspectorDrawer(user) {
     const rawAvatar = user.avatar_url || 'https://abs.twimg.com/sticky/default_profile_images/default_profile_400x400.png';
-    const avatar = resolveMediaUrl(rawAvatar, 'avatar');
+    const avatar = resolveMediaUrl(rawAvatar, 'avatar', user.screen_name);
     const rawCover = user.cover_url || '';
     let cover = '';
     if (rawCover && rawCover.includes('/api/media') && rawCover.includes('key=')) {
