@@ -14,7 +14,15 @@ npm run db:migrate:pending
 ```bash
 npx wrangler d1 execute nv-pu-sa-db --remote --file=./migrations/0006_analytics.sql
 npx wrangler d1 execute nv-pu-sa-db --remote --file=./migrations/0007_hide_sample_seeds.sql
+npx wrangler d1 execute nv-pu-sa-db --remote --file=./migrations/0008_add_listed_creators.sql
+npx wrangler d1 execute nv-pu-sa-db --remote --file=./migrations/0009_add_more_listed_creators.sql
 ```
+
+## ผลของ 0008
+
+เพิ่มครีเอเตอร์ 58 รายจากลิสต์ผู้ใช้ (X handles) โดยใช้ `INSERT OR IGNORE`  
+ถ้าต้องการให้หน้า Gallery เวอร์ชัน v2 แสดงผล ต้องอัปเดต `data/archive.json` บน R2 (`img.boomboomboom.ggff.net`) ด้วย  
+เพราะ `app.js` เวอร์ชันปัจจุบันโหลดข้อมูลจาก R2 เป็นหลัก
 
 ## ผลของ 0007
 

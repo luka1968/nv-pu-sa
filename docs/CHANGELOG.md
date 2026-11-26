@@ -8,6 +8,8 @@
 ## [Unreleased]
 
 ### Added
+- Migration 0009: เพิ่มอีก 66 ครีเอเตอร์จากลิสต์ผู้ใช้ (id 81–146) พร้อมดึงชื่อ/ผู้ติดตาม/avatar/bio จากโปรไฟล์ X (12 บัญชีถูกระงับ/ลบ จึงคงชื่อจากลิสต์เดิม)
+- Migration 0008: เพิ่ม 58 ครีเอเตอร์จากลิสต์ผู้ใช้ (id 23–80 ใน `data/creators.json`) พร้อมดึงชื่อที่แสดง ผู้ติดตาม avatar และ bio จากโปรไฟล์ X จริง (8 บัญชีถูกระงับ/ลบ จึงคงชื่อจากลิสต์เดิม)
 - Migration 0007: soft-hide demo seed creators (12 ราย dicebear)
 - Admin: กรองตัวอย่าง, สถิติคลิก, ปุ่ม ↻ X (refresh จาก X API)
 - `POST /api/admin/upload` สำหรับอัปโหลดรูปขึ้น R2 (binding AVATARS)
