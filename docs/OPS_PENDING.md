@@ -1,28 +1,37 @@
-# คำสั่งที่ต้องรันบนเครื่อง (สิทธิ์ D1)
+# D1 / Pages — สถานะและคำสั่ง
 
-Token CI ปัจจุบันมีแค่ Cloudflare Pages — **ไม่มีสิทธิ์ D1**  
-จึงต้องรัน migration ด้วยบัญชีที่ login wrangler ได้
+## สถานะล่าสุด (2026-11-26)
+
+- D1 database `nv` (`d8c6219b-014d-4a92-b96b-f34e1bdb1071`): รัน migrations `0001`–`0009` แล้ว
+  - `creators` ทั้งหมด 146 ราย, แสดงผล 134 ราย (ซ่อน seed ตัวอย่าง 12 ราย)
+- Pages project `nv-pu-sa`: deploy ล่าสุดแล้ว
+  - https://newsb.dpdns.org
+  - https://nv-pu-sa-44i.pages.dev
+- `data/archive.json` ถูก commit เข้า repo แล้ว (134 ราย) ใช้เป็น static fallback
+  เพราะโดเมน R2 เดิม `img.boomboomboom.ggff.net` ไม่ resolve แล้ว
+
+> หมายเหตุ: `nv-pu-sa.pages.dev` เป็นคนละโปรเจกต์ ไม่ใช่ deployment ของ repo นี้
+
+## รัน migration ด้วยตัวเอง (ถ้าจำเป็น)
 
 ```bash
 cd nv-pu-sa
 npx wrangler login
-npm run db:migrate:pending
+npx wrangler d1 execute nv --remote --file=./migrations/0008_add_listed_creators.sql
+npx wrangler d1 execute nv --remote --file=./migrations/0009_add_more_listed_creators.sql
 ```
 
-หรือทีละไฟล์:
+หรือรันทั้งหมด:
 
 ```bash
-npx wrangler d1 execute nv-pu-sa-db --remote --file=./migrations/0006_analytics.sql
-npx wrangler d1 execute nv-pu-sa-db --remote --file=./migrations/0007_hide_sample_seeds.sql
-npx wrangler d1 execute nv-pu-sa-db --remote --file=./migrations/0008_add_listed_creators.sql
-npx wrangler d1 execute nv-pu-sa-db --remote --file=./migrations/0009_add_more_listed_creators.sql
+npm run db:migrate:remote
 ```
 
-## ผลของ 0008
+## Deploy Pages
 
-เพิ่มครีเอเตอร์ 58 รายจากลิสต์ผู้ใช้ (X handles) โดยใช้ `INSERT OR IGNORE`  
-ถ้าต้องการให้หน้า Gallery เวอร์ชัน v2 แสดงผล ต้องอัปเดต `data/archive.json` บน R2 (`img.boomboomboom.ggff.net`) ด้วย  
-เพราะ `app.js` เวอร์ชันปัจจุบันโหลดข้อมูลจาก R2 เป็นหลัก
+```bash
+npx wrangler pages deploy . --project-name=nv-pu-sa --branch=main
+```
 
 ## ผลของ 0007
 
@@ -43,6 +52,6 @@ npx wrangler pages secret put X_BEARER_TOKEN --project-name=nv-pu-sa   # สำ�
 
 ## ทดสอบ Admin
 
-1. เปิด https://nv-pu-sa-dh8.pages.dev/admin/
+1. เปิด https://newsb.dpdns.org/admin/
 2. ใส่รหัส ADMIN_PASSWORD ที่ตั้งไว้
 3. ควรเห็นสถิติ + ตาราง + ปุ่ม ↻ X + กรอง "ตัวอย่าง"
