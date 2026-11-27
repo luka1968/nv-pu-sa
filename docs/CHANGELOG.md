@@ -8,9 +8,11 @@
 ## [Unreleased]
 
 ### Fixed
+- กู้คืนครีเอเตอร์เดิม 1,027 รายจาก browser cache (LevelDB) แล้ว merge กับ 134 รายที่เพิ่มใหม่ — Gallery/D1 ตอนนี้มี 1,161 ราย (ไม่มีการลบข้อมูลเดิม)
 - แสดง avatar จริงจาก X ผ่าน `/api/avatar/:handle?src=...` (เดิม frontend ใช้รูป placeholder แทนรูป pbs.twimg.com)
 
 ### Added
+- Migration 0010: restore original archived creators (1,027 rows)
 - Ops: migrated production D1 (146 creators) and deployed Pages to https://newsb.dpdns.org
 - `data/archive.json`: static archive fallback (134 creators) for the v2 frontend, since the R2 CDN domain no longer resolves
 - Migration 0009: เพิ่มอีก 66 ครีเอเตอร์จากลิสต์ผู้ใช้ (id 81–146) พร้อมดึงชื่อ/ผู้ติดตาม/avatar/bio จากโปรไฟล์ X (12 บัญชีถูกระงับ/ลบ จึงคงชื่อจากลิสต์เดิม)

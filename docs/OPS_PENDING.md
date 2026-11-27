@@ -2,12 +2,13 @@
 
 ## สถานะล่าสุด (2026-11-26)
 
-- D1 database `nv` (`d8c6219b-014d-4a92-b96b-f34e1bdb1071`): รัน migrations `0001`–`0009` แล้ว
-  - `creators` ทั้งหมด 146 ราย, แสดงผล 134 ราย (ซ่อน seed ตัวอย่าง 12 ราย)
+- D1 database `nv` (`d8c6219b-014d-4a92-b96b-f34e1bdb1071`): รัน migrations `0001`–`0010` แล้ว
+  - `creators` ทั้งหมด 1,173 ราย, แสดงผล 1,161 ราย (ซ่อน seed ตัวอย่าง 12 ราย)
+  - 1,027 รายเดิมกู้คืนจาก browser cache หลังโดเมน R2 เดิมหาย
 - Pages project `nv-pu-sa`: deploy ล่าสุดแล้ว
   - https://newsb.dpdns.org
   - https://nv-pu-sa-44i.pages.dev
-- `data/archive.json` ถูก commit เข้า repo แล้ว (134 ราย) ใช้เป็น static fallback
+- `data/archive.json` ถูก commit เข้า repo แล้ว (1,161 ราย) ใช้เป็น static fallback
   เพราะโดเมน R2 เดิม `img.boomboomboom.ggff.net` ไม่ resolve แล้ว
 
 > หมายเหตุ: `nv-pu-sa.pages.dev` เป็นคนละโปรเจกต์ ไม่ใช่ deployment ของ repo นี้
