@@ -8,6 +8,7 @@
 ## [Unreleased]
 
 ### Fixed
+- ดึง avatar จริงจาก X สำหรับครีเอเตอร์ที่กู้คืนมา 803 ราย — ตอนนี้ 946/1,161 รายมีรูป pbs.twimg.com จริง ที่เหลือ fallback ไปที่ `/api/avatar/:handle`
 - กู้คืนครีเอเตอร์เดิม 1,027 รายจาก browser cache (LevelDB) แล้ว merge กับ 134 รายที่เพิ่มใหม่ — Gallery/D1 ตอนนี้มี 1,161 ราย (ไม่มีการลบข้อมูลเดิม)
 - แสดง avatar จริงจาก X ผ่าน `/api/avatar/:handle?src=...` (เดิม frontend ใช้รูป placeholder แทนรูป pbs.twimg.com)
 

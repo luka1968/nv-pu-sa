@@ -1173,7 +1173,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function renderSpotlightCard(user) {
-    const rawAvatar = user.avatar_url || 'https://abs.twimg.com/sticky/default_profile_images/default_profile_400x400.png';
+    const rawAvatar = user.avatar_url || '';
     const avatar = resolveMediaUrl(rawAvatar, 'avatar', user.screen_name);
     const isTopTier = (user.followers_count >= 500000);
     const tag = isTopTier ? 'Top Creator' : 'Creator';
@@ -1541,7 +1541,7 @@ document.addEventListener('DOMContentLoaded', () => {
     card.setAttribute('tabindex', '0');
     card.style.animationDelay = `${Math.min(idx * 20, 250)}ms`;
 
-    const rawAvatar = user.avatar_url || 'https://abs.twimg.com/sticky/default_profile_images/default_profile_400x400.png';
+    const rawAvatar = user.avatar_url || '';
     const avatarSrc = resolveMediaUrl(rawAvatar, 'avatar', user.screen_name);
     
     let rawCover = user.cover_url || '';
@@ -1698,7 +1698,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function renderRouletteCardPreview(user, isFinal) {
-    const rawAvatar = user.avatar_url || 'https://abs.twimg.com/sticky/default_profile_images/default_profile_400x400.png';
+    const rawAvatar = user.avatar_url || '';
     const avatarSrc = resolveMediaUrl(rawAvatar, 'avatar', user.screen_name);
     let rawCover = user.cover_url || '';
     let coverSrc = '';
@@ -1773,7 +1773,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // ==================== 10. Inspector Detail Drawer (Polaroid Time Capsule & Mutation Timeline) ====================
   function openInspectorDrawer(user) {
-    const rawAvatar = user.avatar_url || 'https://abs.twimg.com/sticky/default_profile_images/default_profile_400x400.png';
+    const rawAvatar = user.avatar_url || '';
     const avatar = resolveMediaUrl(rawAvatar, 'avatar', user.screen_name);
     const rawCover = user.cover_url || '';
     let cover = '';
